@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Generate delicious Pakistani vegetable recipes using AI.">
+
+    <title>AI Veggie Recipe Bot</title>
+
+    <link rel="stylesheet"
+          href="/static/css/style.css">
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap"
+          rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+        <div class="nav-container">
+
+            <a href="/" class="logo">
+                <span class="logo-icon">🥗</span>
+                <span>Veggie<span class="logo-highlight">Bot</span></span>
+            </a>
+
+            <div class="nav-tag">
+                🇵🇰 Pakistani Cuisine
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main>
+
+        <!-- HERO SECTION -->
+
+        <section class="hero">
+
+            <div class="hero-badge">
+                ✨ AI POWERED COOKING ASSISTANT
+            </div>
+
+            <h1>
+                Turn Your Vegetables Into
+                <span>Delicious Recipes.</span>
+            </h1>
+
+            <p class="hero-description">
+                Select the vegetables available in your kitchen
+                and let AI create a delicious Pakistani recipe
+                just for you.
+            </p>
+
+        </section>
+
+
+        <!-- INGREDIENT SECTION -->
+
+        <section class="recipe-container">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="step-label">STEP 01</span>
+
+                    <h2>Select Your Ingredients</h2>
+
+                    <p>
+                        Choose the vegetables you have available.
+                    </p>
+                </div>
+
+                <span class="selection-count" id="selectionCount">
+                    0 Selected
+                </span>
+
+            </div>
+
+
+            <!-- INGREDIENT BUTTONS -->
+
+            <div class="ingredients-grid" id="ingredientsGrid">
+
+                <!-- JavaScript will generate buttons here -->
+
+            </div>
+
+
+            <!-- SELECTED INGREDIENTS -->
+
+            <div class="selected-section">
+
+                <div class="selected-heading">
+
+                    <h3>Your Selected Ingredients</h3>
+
+                    <button type="button"
+                            id="clearBtn"
+                            class="clear-btn">
+                        Clear All
+                    </button>
+
+                </div>
+
+                <div class="selected-list" id="selectedList">
+
+                    <p class="empty-message">
+                        Your selected vegetables will appear here.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- GENERATE BUTTON -->
+
+            <button type="button"
+                    class="generate-btn"
+                    id="generateBtn">
+
+                <span>✨</span>
+                Generate Pakistani Recipe
+
+                <span class="button-arrow">→</span>
+
+            </button>
+
+            <p class="generate-note">
+                Powered by Gemini AI · Pakistani cuisine only
+            </p>
+
+
+            <!-- STATUS -->
+
+            <div id="status" class="status" role="status"
+                 aria-live="polite"></div>
+
+
+            <!-- RECIPE RESULT -->
+
+            <section id="recipeSection"
+                     class="recipe-result"
+                     hidden>
+
+                <div class="result-header">
+
+                    <div>
+                        <span class="step-label">YOUR AI RECIPE</span>
+                        <h2>Let's Start Cooking!</h2>
+                    </div>
+
+                    <span class="recipe-icon">🍲</span>
+
+                </div>
+
+                <div id="recipeContent"
+                     class="recipe-content"></div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <p>
+            Made with ❤️ for Pakistani food lovers.
+        </p>
+
+        <p>AI Veggie Recipe Bot © 2026</p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="/static/js/script.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,537 @@
+
+/* =================================
+   GLOBAL STYLES
+================================= */
+
+:root {
+    --primary: #28794b;
+    --primary-dark: #1c5d38;
+    --primary-light: #e9f5ec;
+    --background: #f7f9f4;
+    --white: #ffffff;
+    --text: #24352a;
+    --muted: #77847a;
+    --border: #e4ebe2;
+    --orange: #e9a34b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+
+/* =================================
+   HEADER
+================================= */
+
+.header {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+}
+
+.nav-container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 20px 25px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    font-size: 23px;
+    font-weight: 800;
+
+    color: var(--text);
+    text-decoration: none;
+}
+
+.logo-icon {
+    font-size: 28px;
+}
+
+.logo-highlight {
+    color: var(--primary);
+}
+
+.nav-tag {
+    background: var(--primary-light);
+    color: var(--primary);
+
+    padding: 9px 15px;
+    border-radius: 30px;
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+
+/* =================================
+   HERO SECTION
+================================= */
+
+.hero {
+    max-width: 800px;
+    margin: 65px auto 45px;
+    padding: 0 20px;
+
+    text-align: center;
+}
+
+.hero-badge {
+    display: inline-block;
+
+    padding: 9px 17px;
+    border-radius: 30px;
+
+    background: var(--primary-light);
+    color: var(--primary);
+
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+
+    font-size: clamp(34px, 5vw, 53px);
+    line-height: 1.2;
+
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: var(--primary);
+}
+
+.hero-description {
+    max-width: 620px;
+    margin: auto;
+
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+
+/* =================================
+   MAIN CONTAINER
+================================= */
+
+.recipe-container {
+    max-width: 950px;
+    margin: auto;
+
+    padding: 35px;
+    background: var(--white);
+
+    border: 1px solid var(--border);
+    border-radius: 20px;
+
+    box-shadow: 0 12px 45px rgba(30, 70, 40, 0.05);
+}
+
+
+/* =================================
+   SECTION HEADING
+================================= */
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.step-label {
+    display: block;
+
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+
+    margin-bottom: 9px;
+}
+
+.section-heading h2,
+.result-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+
+    margin-bottom: 8px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.selection-count {
+    white-space: nowrap;
+
+    background: var(--primary-light);
+    color: var(--primary);
+
+    padding: 10px 15px;
+    border-radius: 30px;
+
+    font-size: 12px;
+    font-weight: 800;
+}
+
+
+/* =================================
+   INGREDIENT BUTTONS
+================================= */
+
+.ingredients-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 13px;
+}
+
+.ingredient-btn {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+
+    min-height: 58px;
+    padding: 12px;
+
+    background: #fbfcfa;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    color: var(--text);
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.ingredient-btn:hover {
+    border-color: var(--primary);
+    background: var(--primary-light);
+
+    transform: translateY(-2px);
+}
+
+.ingredient-btn.selected {
+    background: var(--primary-light);
+    border: 2px solid var(--primary);
+
+    color: var(--primary);
+}
+
+.ingredient-emoji {
+    font-size: 23px;
+}
+
+
+/* =================================
+   SELECTED INGREDIENTS
+================================= */
+
+.selected-section {
+    margin-top: 35px;
+    padding-top: 25px;
+
+    border-top: 1px solid var(--border);
+}
+
+.selected-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 15px;
+}
+
+.selected-heading h3 {
+    font-size: 15px;
+}
+
+.clear-btn {
+    border: none;
+    background: transparent;
+
+    color: #dc5555;
+    font-family: inherit;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+.clear-btn:hover {
+    text-decoration: underline;
+}
+
+.selected-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    min-height: 45px;
+}
+
+.empty-message {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.selected-chip {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    padding: 9px 13px;
+
+    background: var(--primary-light);
+    color: var(--primary);
+
+    border-radius: 30px;
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.remove-chip {
+    border: none;
+    background: transparent;
+
+    color: var(--primary);
+    font-size: 16px;
+
+    cursor: pointer;
+}
+
+
+/* =================================
+   GENERATE BUTTON
+================================= */
+
+.generate-btn {
+    width: 100%;
+    min-height: 58px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    margin-top: 28px;
+    padding: 15px;
+
+    border: none;
+    border-radius: 12px;
+
+    background: var(--primary);
+    color: white;
+
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 800;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.generate-btn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+.generate-btn:disabled {
+    opacity: 0.65;
+    cursor: wait;
+    transform: none;
+}
+
+.button-arrow {
+    font-size: 20px;
+}
+
+.generate-note {
+    margin-top: 13px;
+
+    text-align: center;
+    color: var(--muted);
+
+    font-size: 12px;
+}
+
+
+/* =================================
+   STATUS MESSAGE
+================================= */
+
+.status {
+    margin-top: 20px;
+
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+
+    color: var(--primary);
+}
+
+.status.error {
+    color: #d14343;
+}
+
+
+/* =================================
+   RECIPE RESULT
+================================= */
+
+.recipe-result {
+    margin-top: 35px;
+    padding: 25px;
+
+    border: 1px solid #dcebdc;
+    border-radius: 16px;
+
+    background: #fbfdf9;
+}
+
+.recipe-result[hidden] {
+    display: none;
+}
+
+.result-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.recipe-icon {
+    font-size: 38px;
+}
+
+.recipe-content {
+    margin-top: 22px;
+
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.9;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+
+/* =================================
+   FOOTER
+================================= */
+
+.footer {
+    padding: 35px 15px;
+    margin-top: 40px;
+
+    text-align: center;
+
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 2;
+}
+
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 750px) {
+
+    .recipe-container {
+        margin: 15px;
+        padding: 23px;
+    }
+
+    .ingredients-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .hero {
+        margin-top: 45px;
+    }
+
+}
+
+@media (max-width: 500px) {
+
+    .nav-container {
+        padding: 16px;
+    }
+
+    .logo {
+        font-size: 19px;
+    }
+
+    .nav-tag {
+        font-size: 10px;
+        padding: 8px;
+    }
+
+    .ingredients-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 9px;
+    }
+
+    .ingredient-btn {
+        padding: 10px;
+        font-size: 12px;
+    }
+
+    .section-heading h2 {
+        font-size: 22px;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+    }
+
+    .selection-count {
+        font-size: 10px;
+        padding: 8px;
+    }
+
+    .recipe-container {
+        padding: 18px;
+    }
+
+    .generate-btn {
+        font-size: 14px;
+    }
+
+}
